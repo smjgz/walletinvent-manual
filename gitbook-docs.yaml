@@ -1,0 +1,12 @@
+$schema: https://api.gitbook.com/gitbook-docs.yaml
+site:
+  title: Wallet Inventario User Manual
+  structure:
+    - type: space
+      key: manual
+      title: Wallet Inventario User Manual
+      path: manual
+      default: true
+      content:
+        directory: /
+        language: en
