@@ -9,6 +9,7 @@
 Wallet Inventario is a **watch-only** wallet for Solana, EVM chains and Bitcoin: it never holds, imports or asks for a private key or seed phrase. It builds each transaction and hands it to a separate signer as a QR code; the signer signs offline and the wallet broadcasts the answer.
 
 - **Open the app:** <https://walletinvent.ar.io>
+- **Read online:** <https://semaj-g.gitbook.io/wallet-inventario-user-manual>
 - **Start here:** [Preface](preface.md), then [Part I · Start here](part-i-start-here/README.md)
 - **Download the PDF:** [Wallet-Inventario-User-Manual.pdf](pdf/Wallet-Inventario-User-Manual.pdf)
 - **What changed:** see the [changelog](CHANGELOG.md)
