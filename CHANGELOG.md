@@ -1,5 +1,11 @@
 # Changelog
 
+## Version 1.1 · 16 December 2026
+
+- Hyperliquid (chapter 9): Add SL/TP takes a take profit, a stop loss or both; one take profit or stop loss (a partial one, or one of a pair) can be changed by itself from the Orders list (the new order is placed first, then the old one is cancelled).
+- Vault pop-up (chapter 17): new optional box "Load this key for next N min" (3 to 60 minutes, unticked by default, passkey Secret QR only), with its warning; Settings overview (chapter 18) updated to match.
+- PDF rebuilt from the same source.
+
 ## Version 1 · 7 December 2026
 
 - First public edition on GitHub and GitBook: Markdown chapters (5 parts, 31 chapters, 4 appendices), figures and the PDF.
