@@ -1,5 +1,11 @@
 # Changelog
 
+## Version 1.2 · 16 December 2026
+
+- Hyperliquid (chapter 9): an unfilled entry is grouped with the stop loss and / or take profit placed with it; ✎ EDIT re-opens it in + PERP, then cancels the old order and places the new one (two signatures). A partly filled entry can only be cancelled.
+- Vault pop-up (chapter 17): the "Load this key" warning appears once the box is ticked.
+- PDF rebuilt from the same source.
+
 ## Version 1.1 · 16 December 2026
 
 - Hyperliquid (chapter 9): Add SL/TP takes a take profit, a stop loss or both; one take profit or stop loss (a partial one, or one of a pair) can be changed by itself from the Orders list (the new order is placed first, then the old one is cancelled).
