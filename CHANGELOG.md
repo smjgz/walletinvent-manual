@@ -6,6 +6,7 @@
 - Hyperliquid (chapter 9): **HLP vault** deposit and withdraw beside USDC lending (profit and loss shared, 4-day lock-up, HLP only).
 - EVM (chapter 9): **Token approvals** (🛡 Approvals): quick check, full scan, revoke; an approve whose next step did not happen is offered for revoke, also after a restart (the chain is checked first).
 - Hardware Signer (chapter 2 table): the newest firmware signs every Hyperliquid action the Vault signs.
+- Bridges (chapter 10): **▶ START STEP 2 NOW** under the step-1 note of a Circle or Wormhole bridge: switches to the wallet that finishes, opens its Bridge block and starts Complete, which waits by itself.
 - PDF rebuilt from the same source.
 
 ## Version 1.2 · 16 December 2026
