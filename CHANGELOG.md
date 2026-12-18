@@ -1,5 +1,13 @@
 # Changelog
 
+## Version 1.3 · 18 December 2026
+
+- Hyperliquid (chapter 9): new folded **TWAP / Scale order** option in + PERP (TWAP over 5 to 1440 minutes with a stop button for running ones; scale = 2 to 10 limit orders over a price range, one signature).
+- Hyperliquid (chapter 9): **HLP vault** deposit and withdraw beside USDC lending (profit and loss shared, 4-day lock-up, HLP only).
+- EVM (chapter 9): **Token approvals** (🛡 Approvals): quick check, full scan, revoke; an approve whose next step did not happen is offered for revoke, also after a restart (the chain is checked first).
+- Hardware Signer (chapter 2 table): the newest firmware signs every Hyperliquid action the Vault signs.
+- PDF rebuilt from the same source.
+
 ## Version 1.2 · 16 December 2026
 
 - Hyperliquid (chapter 9): an unfilled entry is grouped with the stop loss and / or take profit placed with it; ✎ EDIT re-opens it in + PERP, then cancels the old order and places the new one (two signatures). A partly filled entry can only be cancelled.
