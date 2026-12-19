@@ -1,5 +1,12 @@
 # Changelog
 
+## Version 1.4 · 19 December 2026
+
+- App picture (chapter 3): the wallet's title bar now shows the new **walletinvent.ar.io** wordmark title with the fixed network box.
+- EVM (chapter 9): the approvals button is now named **🛡 CHECK TOKEN APPROVALS**.
+- Hyperliquid (chapter 9): TWAP and Scale descriptions made exact (slices, catch-up, randomize; equal-size scale orders); Unified Account and Portfolio Margin balance lines explained (USDC balance, held, available).
+- PDF rebuilt from the same source.
+
 ## Version 1.3 · 18 December 2026
 
 - Hyperliquid (chapter 9): new folded **TWAP / Scale order** option in + PERP (TWAP over 5 to 1440 minutes with a stop button for running ones; scale = 2 to 10 limit orders over a price range, one signature).
