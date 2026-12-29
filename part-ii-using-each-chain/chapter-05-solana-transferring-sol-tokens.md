@@ -19,7 +19,7 @@ Open **Transfer Asset** from the dashboard, enter or scan a recipient address, a
 
 The recipient gets the same **address safety check** described in §4, before anything is built: an invalid address, a token/stake/program account, or an address that can't be a wallet is blocked with an explanation, and a brand-new address asks you to confirm first. If the on-chain check can't complete, no transaction is generated.
 
-The blocks on this page (Transfer Asset, Swap, Bridge…) are foldable — tap a header to open it; only one is open at a time, and tapping the open one folds everything.
+The blocks on this page (Transfer Asset, Swap, Bridge…) are foldable and all start folded — tap a header to open it; only one is open at a time, and tapping the open one folds everything.
 
 ---
 

@@ -19,7 +19,7 @@ Native staking **delegates** SOL to a validator: you keep ownership, the validat
 
 ## The details
 
-Tap the **SOL** row: its popup holds **Transfer Asset**, **Stake SOL** and the **Jupiter swap**, each a fold (one open at a time; Transfer Asset opens first). Open **Stake SOL** (Delegate Stake), choose a validator from the list (or paste/scan a validator vote account address manually) and an amount, then **GENERATE STAKING MESSAGE**.
+Tap the **SOL** row: its popup holds **Transfer Asset**, **Stake SOL** and the **Jupiter swap**, each a fold (all folded when it opens; one open at a time). Open **Stake SOL** (Delegate Stake), choose a validator from the list (or paste/scan a validator vote account address manually) and an amount, then **GENERATE STAKING MESSAGE**.
 
 **Finding a validator.** The dropdown has a few well-known validators. For anything else choose **More…** (just below *Manual Input*): the wallet asks your Solana RPC node for every active validator (`getVoteAccounts`, the chain's own data, no third-party service) and shows them in a scrollable popup, **largest stake first**, with each one's stake and commission. Tap one and you are back on the stake dialog with its vote-account address filled in. The list has no names, so check any validator you do not know. It needs an RPC that allows this call; the free public node is rate-limited and may refuse it, in which case set your own RPC in Settings. Any validator that is not one of the listed ones gets a yellow warning, and the app asks once more before it builds the transaction, because a wrong or inactive vote account can earn nothing and lock your SOL while it is un-staked. Compare the address with the validator's own website or a block explorer first.
 

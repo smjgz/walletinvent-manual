@@ -1,5 +1,12 @@
 # Changelog
 
+## Version 1.5 · 29 December 2026
+
+- Hyperliquid (chapter 9): **trailing stops** (perpetuals; in + PERP and Add SL/TP), **isolated margin** add / remove on an isolated position, **Send on Hyperliquid** to another address picked from your address list (contracts, vaults, sub-accounts, API wallets and system addresses are refused; a never-used address gets a warning), and **HYPE staking** (stake to a validator, unstake back to Spot after 7 days), with a worked trailing-stop example.
+- Bridges (chapter 10): **guided routes** on a screen of their own: USDC from Solana or an EVM chain into HyperCore (adding HYPE for gas when the receiver has none), or from HyperCore out to Solana or an EVM chain; route chooser rows and a worked example added.
+- Token popups (chapters 5 and 7): every block starts folded when the popup opens.
+- PDF rebuilt from the same source.
+
 ## Version 1.4 · 19 December 2026
 
 - App picture (chapter 3): the wallet's title bar now shows the new **walletinvent.ar.io** wordmark title with the fixed network box.

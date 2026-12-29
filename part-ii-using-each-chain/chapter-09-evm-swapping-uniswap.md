@@ -15,6 +15,7 @@
 - TWAP and scale orders
 - Token approvals: see, revoke, and the unfinished approve
 - AI Suggest by trade duration, and the trade summary with its export
+- Trailing stops, isolated margin, sending to another address and HYPE staking
 {% endhint %}
 
 On an EVM chain a swap is a call to a *smart contract*. Before a contract may take a token from you, you must **approve** it for a specific amount; the swap itself is a second transaction. The wallet handles both and shows them as separate signing rounds, so you always know which one you are approving.
@@ -92,7 +93,21 @@ Each line is its own reduce-only order and closes only its own size. Only an exa
 
 **Close / Change Position.** Open a position from the block: its popup has **CLOSE / CHANGE** at the top (and its old Close button reads **GO BACK**, which only closes the popup). It jumps to the order window with that instrument, the opposite side and the full size filled in, as a reduce-only order: send it as it is to close the position, or change the side / size first. Positions on builder dexes (`HIP-3:xyz` ...) are closed the same way when Hyperliquid lists the instrument; if it does not, the wallet says so and you use the Hyperliquid app. An *open order* of a builder dex (a limit order, a stop loss or a take profit) can be **cancelled** here like any other (the cancel names the builder dex's own asset id); **changing** its price or size is still done in the Hyperliquid app.
 
-**Signing and checking.** Every order, cancel, leverage change, TWAP, scale order, USDC lending (supply / withdraw), HLP deposit / withdraw and USDC move is signed **by this wallet's own key on the Vault or the hardware signer**: nothing is stored in the wallet, there is no API wallet. The signing screen lists what the Vault will sign (side, instrument, size, limit price, time in force, reduce only, order value, time) and the Vault re-calculates the Hyperliquid hash from the order itself, so compare the Vault's lines with your own intention before you approve. The **Inventario Hardware Signer** (with the newest firmware) reads the same action itself and shows it on its own screen (side, size, instrument number, price, time in force, reduce only, a short check code). It accepts exactly what the Vault accepts: a plain order, a single take profit or stop loss, TP + SL, an order with TP / SL, a pair, a scale order, 1 to 3 cancels, an order change, leverage, USDC lending, a TWAP and its stop, and an HLP deposit / withdraw; it works over the QR route and over **USB**. An older firmware refuses these requests: update it or use the Vault. Trading is risky and leveraged: this wallet only prepares and posts what you sign, and it does not give advice.
+**Trailing stop (perpetuals).** The + PERP window's folded **TWAP / Scale / Trailing stop** option has a third kind, **Trailing**, and **Add SL/TP** on an open perp position offers one too. It is Hyperliquid's own trailing stop: it follows the best price (the highest for a SELL, the lowest for a BUY) and, when the price turns back by the distance you set (**Percent** or a **Price** in USDC), a market-style order fires. With a **start price** it only starts following once the price reaches it; empty means it starts at once. It uses the side, size, leverage and reduce only set above, with no take profit / stop loss of its own. It **cannot be changed, only cancelled** (in **Orders**, like any order). One signature. Perpetuals only, not spot.
+
+**Isolated margin.** The popup of a position opened with **isolated** margin has an **Isolated margin** block: its margin and liquidation price, and **ADD MARGIN** / **REMOVE** for an amount in USDC (**Ad-Max** fills everything you can add, **½ Mgn** half the position's margin as a guide for removing). Adding moves the liquidation price **away**, removing moves it **closer**. It is Hyperliquid's own margin update, one signature each; the position is read again right before signing. Cross-margin positions do not show the block.
+
+**Send on Hyperliquid.** The popup of a **SPOT** holding (USDC, HYPE or another HyperCore token) has a **Send on Hyperliquid** block: it sends that token from your Spot balance to **another Hyperliquid address**, where it arrives in that address's Spot balance at once. The address is **picked from your address list**, never typed: add it first under **WALLETS** (tick **Send-to only** if it is not your own wallet). It cannot be undone. One signature, Hyperliquid's **sendAsset**, the same kind the HyperCore → HyperEVM move uses; the Vault and the Hardware Signer show the destination in full.   
+• **Blocked, with the reason**: a smart contract on HyperEVM, a Hyperliquid vault, a sub-account, an API (agent) wallet, a system address, this wallet itself, or any address Hyperliquid does not report as a normal account. Funds sent to those can be stuck, so the wallet does not send there.   
+• **A never-used address** only gets a warning: that is normal for a new wallet (whoever holds its key can use the funds), but a typo looks the same, so check it. Hyperliquid charges **1 USDC extra** for the first send to an address it has never seen.   
+• The balance and the address are checked again right before signing, and the address must still be in your list.
+
+**HYPE staking.** The **SPOT HYPE** popup and the **staked HYPE** entry have a **HYPE staking** block: your staked amounts per validator, a **validator** list (with commission) and **STAKE** / **UNSTAKE** for an amount (**St-Max**: all the HYPE you can stake; **Un-Max**: everything delegated to that validator). These are Hyperliquid's own staking steps, as its app does them:   
+• **STAKE** = move HYPE from Spot into the staking balance, then delegate it to the validator (locked for 1 day). Two signatures, one if the staking balance already holds it.   
+• **UNSTAKE** = undelegate from that validator, then withdraw from the staking balance to Spot, which takes **7 days**. Two signatures, one if it is already undelegated.   
+If you do not give the second signature, the HYPE simply waits in the staking balance (still yours); doing the same again finishes it. Rewards are Hyperliquid's; the wallet does not promise a rate.
+
+**Signing and checking.** Every order, cancel, leverage change, TWAP, scale order, trailing stop, isolated margin change, USDC lending (supply / withdraw), HLP deposit / withdraw, USDC move, send to another address and HYPE staking step is signed **by this wallet's own key on the Vault or the hardware signer**: nothing is stored in the wallet, there is no API wallet. The signing screen lists what the Vault will sign (side, instrument, size, limit price, time in force, reduce only, order value, time) and the Vault re-calculates the Hyperliquid hash from the order itself, so compare the Vault's lines with your own intention before you approve. The **Inventario Hardware Signer** (with the newest firmware) reads the same action itself and shows it on its own screen (side, size, instrument number, price, time in force, reduce only, a short check code). It accepts exactly what the Vault accepts: a plain order, a single take profit or stop loss, TP + SL, an order with TP / SL, a pair, a scale order, 1 to 3 cancels, an order change, leverage, USDC lending, a TWAP and its stop, and an HLP deposit / withdraw; it works over the QR route and over **USB**. An older firmware refuses these requests: update it or use the Vault. Trading is risky and leveraged: this wallet only prepares and posts what you sign, and it does not give advice.
 
 **Explorer.** HyperCore activity (positions, spot balances, transfers) is shown on **HypurrScan** (`hypurrscan.io/address/your-address`). HyperEVM transactions keep the HyperEVM explorer of the network list (Settings → Networks).
 
@@ -197,6 +212,32 @@ The **+ PERP** window has a folded **TWAP / Scale order** option. Folded, or set
 1. In **+ PERP** choose BTC, **BUY**, size **0.05**. Open **TWAP / Scale order** and choose **Scale**.
 2. From **59000**, to **58000**, **5** orders. The summary lists 0.01 at 59,000, 58,750, 58,500, 58,250 and 58,000.
 3. **REVIEW & SIGN SCALE**. The Vault (or the Hardware Signer) shows *SCALE order: 5 limit orders*, the price range and each order.
+{% endhint %}
+
+## Trailing stops, isolated margin, sending and staking
+
+Four smaller Hyperliquid actions, each Hyperliquid's own and each signed like an order. They only add buttons: nothing else in the popups changes.
+
+- **Trailing stop** (perpetuals): in **+ PERP → TWAP / Scale / Trailing stop → Trailing**, or under **Add SL/TP** on an open position. It follows the best price and fires a market-style order when the price turns back by your distance (a percent or a USDC amount), optionally only after a start price. It cannot be edited, only cancelled in **Orders**.
+- **Isolated margin**: an isolated position's popup can **ADD MARGIN** (the liquidation price moves away) or **REMOVE** some (it moves closer).
+- **Send on Hyperliquid**: a SPOT holding goes to another Hyperliquid address picked from your address list. Contracts, vaults, sub-accounts, API wallets and system addresses are refused with the reason; a never-used address gets a warning and costs 1 USDC extra the first time.
+- **HYPE staking**: STAKE (to the staking balance, then to a validator; locked 1 day) and UNSTAKE (from the validator, then back to Spot after 7 days), up to two signatures each.
+
+{% hint style="info" %}
+**Example: Protect a long with a 2 % trailing stop**
+
+*Made-up: a LONG of 1 HYPE at 30.00, the price now 32.00.*
+
+1. Open the position, **Add SL/TP**, choose the trailing stop, **Percent 2**, no start price.
+2. The Vault (or the Hardware Signer) shows a reduce-only trailing SELL of 1 HYPE, distance 2 %. Sign.
+3. The stop follows the highest price. If HYPE reaches 34.00 and then falls to 33.32 (2 % below), a market-style sell closes the position.
+4. To change the distance, cancel it in **Orders** and place a new one.
+{% endhint %}
+
+{% hint style="danger" %}
+**Security: Why the send-to address comes from your list**
+
+A Hyperliquid send cannot be undone, and a vault, sub-account or API wallet cannot always pass funds on. Picking from your saved addresses (added once under WALLETS) avoids typos and pasted look-alikes; the address is checked again just before you sign.
 {% endhint %}
 
 ## Token approvals: see, revoke, and the unfinished approve
