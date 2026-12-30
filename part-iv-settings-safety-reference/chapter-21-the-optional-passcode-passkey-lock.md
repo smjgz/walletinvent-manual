@@ -23,6 +23,8 @@ The lock is a **convenience lock for this screen**. It decides who can open the 
 
 Set one in **Settings → Passcode**. It's a numeric code (4+ digits), entered with an on-screen keypad. Once set, the app shows a lock screen on every fresh page load or reload — but **not** when you just switch back to an already-open tab, since that isn't a fresh load.
 
+**Wrong passcodes slow down.** After five wrong entries the lock screen asks you to wait 30 seconds; each further wrong entry doubles the wait, up to 15 minutes. The right passcode clears the count. A longer passcode, or a passkey, is still the better protection.
+
 **Require passcode to switch wallets** (also in Settings) additionally asks for the passcode whenever you switch to a different saved wallet, not just on page load.
 
 The passcode is stored encrypted and tied to this specific browser — it cannot be unlocked from a copy of the data on another device, and it is deliberately **never** included in Export/Import Settings, so it has to be set up again on each device on purpose.

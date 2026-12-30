@@ -58,7 +58,7 @@ Every EVM account counts its transactions: the first is nonce 0, then 1, 2… A 
 8453|https://mainnet.base.org|https://basescan.org/address/[address]
 ```
 
-One line per network: chain id, RPC URL, explorer link template. A line with an existing chain id replaces the built-in entry. **TEST RPCs** checks every node. A website that asks for a network you do not have is refused until you add it here.
+One line per network: chain id, RPC URL, explorer link template. The node must be an **https** address (plain http only for a node on your own computer, such as `http://localhost:8545`) and the explorer https. A line with an existing chain id replaces the built-in entry. **TEST RPCs** checks every node. A website that asks for a network you do not have is refused until you add it here.
 
 {% hint style="danger" %}
 **Security: Spam tokens and look-alikes**

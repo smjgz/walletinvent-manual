@@ -1,5 +1,12 @@
 # Changelog
 
+## Version 1.6 · 30 December 2026
+
+- Security self-review (chapter 31): a second review of the whole code; fourteen new findings, all fixed, each with its own regression test; finding 4 (imported settings) closed; the recommendations updated (a longer passcode or a passkey).
+- Lock (chapter 21): wrong passcodes now slow down (a wait after five wrong entries, growing up to 15 minutes), on the wallet and on the Vault.
+- EVM networks (chapter 8): nodes must be https (plain http only for a node on your own computer), explorers https.
+- PDF rebuilt from the same source.
+
 ## Version 1.5 · 29 December 2026
 
 - Hyperliquid (chapter 9): **trailing stops** (perpetuals; in + PERP and Add SL/TP), **isolated margin** add / remove on an isolated position, **Send on Hyperliquid** to another address picked from your address list (contracts, vaults, sub-accounts, API wallets and system addresses are refused; a never-used address gets a warning), and **HYPE staking** (stake to a validator, unstake back to Spot after 7 days), with a worked trailing-stop example.
