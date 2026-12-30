@@ -1,5 +1,10 @@
 # Changelog
 
+## Version 1.7 · 30 December 2026
+
+- Connector (chapter 24): new section *Developer mode: Solana devnet*: the small **dev** button beside the Solana RPC box, the DEV MODE · DEVNET frame, what the Connector offers, what is refused.
+- PDF rebuilt from the same source.
+
 ## Version 1.6 · 30 December 2026
 
 - Security self-review (chapter 31): a second review of the whole code; fourteen new findings, all fixed, each with its own regression test; finding 4 (imported settings) closed; the recommendations updated (a longer passcode or a passkey).
