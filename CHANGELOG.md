@@ -2,7 +2,7 @@
 
 ## Version 1.8 · 31 December 2026
 
-- Connector (chapter 24): Developer mode is now a small **dev mode** checkbox just above the Solana RPC box.
+- Connector (chapter 24): Developer mode is now a small **dev mode** checkbox beside the Solana RPC box.
 - PDF rebuilt from the same source.
 
 ## Version 1.7 · 30 December 2026
