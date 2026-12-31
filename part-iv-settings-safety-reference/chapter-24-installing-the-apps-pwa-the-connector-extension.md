@@ -63,6 +63,16 @@ For developers testing their own site on Solana **devnet**. It is off unless you
 The network is read from the node itself (its genesis hash), never from its address, and checked again before every request. A site asking for the other network, or not saying which, is refused, and so is every request when the node’s network cannot be confirmed. EVM and Bitcoin wallets are not affected, and nothing ever falls back to mainnet. The Vault and the Hardware Signer cannot see the network: read **DEVNET** on the wallet’s screen.
 {% endhint %}
 
+## Options on SolanaInvent.ar.io
+
+**Trade options on SolanaInvent.ar.io** is the last entry of the **SOL** popup of a Solana wallet (not shown for a 2/2 multisig wallet). It opens the options page inside the wallet and connects the address you are looking at. You approve every transaction here, as with any other site. In dev mode it uses devnet test money.
+
+{% hint style="info" %}
+**Note: What the wallet checks**
+
+Every transaction is read in full before anything else happens: one that does something the options page never needs (a token transfer, an approval, a change of owner, another program, a second signer, a high fee) is refused before any review or signer. The rest goes through the same review and the same signers as a site request from the Connector, and is signed exactly as the page sent it; the page sends it to the network itself. On mainnet the page shows prices only: its contract is on devnet until it has been audited. The phone's back button or ✕ closes the page.
+{% endhint %}
+
 ## Installing the apps
 
 Wallet and Vault install separately (*Add to Home Screen* / *Install app*). On Android they open full screen; after an update, reinstall once to pick up manifest changes. The Vault works fully offline after its first load.

@@ -1,5 +1,10 @@
 # Changelog
 
+## Version 1.9 · 31 December 2026
+
+- SOL popup (chapters 7 and 24): new entry **Trade options on SolanaInvent.ar.io**, the options page inside the wallet; what the wallet checks before anything is signed.
+- PDF rebuilt from the same source.
+
 ## Version 1.8 · 31 December 2026
 
 - Connector (chapter 24): Developer mode is now a small **dev mode** checkbox beside the Solana RPC box.
