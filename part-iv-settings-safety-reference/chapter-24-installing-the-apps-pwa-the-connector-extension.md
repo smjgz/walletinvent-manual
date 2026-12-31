@@ -70,7 +70,7 @@ The network is read from the node itself (its genesis hash), never from its addr
 {% hint style="info" %}
 **Note: What the wallet checks**
 
-Every transaction is read in full before anything else happens: one that does something the options page never needs (a token transfer, an approval, a change of owner, another program, a second signer, a high fee) is refused before any review or signer. The rest goes through the same review and the same signers as a site request from the Connector, and is signed exactly as the page sent it; the page sends it to the network itself. On mainnet the page shows prices only: its contract is on devnet until it has been audited. The phone's back button or ✕ closes the page.
+Every transaction is read in full before anything else happens: one that does something the options page never needs (a token transfer, an approval, a change of owner, another program, a second signer, a high fee) is refused before any review or signer. The rest goes through the same review and the same signers as a site request from the Connector, and is signed exactly as the page sent it; the page sends it to the network itself. Its contract is on devnet until it has been audited, so on mainnet the page offers to switch: the wallet asks *Turn on dev mode and use devnet?*, and only on yes turns on dev mode (as in Settings) and starts again on devnet, with the page reconnecting to the same address. On no, nothing changes. The phone's back button or ✕ closes the page.
 {% endhint %}
 
 ## Installing the apps

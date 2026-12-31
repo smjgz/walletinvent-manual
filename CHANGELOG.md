@@ -1,5 +1,10 @@
 # Changelog
 
+## Version 1.10 · 31 December 2026
+
+- Options page (chapters 7 and 24): on mainnet the page offers to switch to devnet; the wallet asks first and changes nothing without a yes.
+- PDF rebuilt from the same source.
+
 ## Version 1.9 · 31 December 2026
 
 - SOL popup (chapters 7 and 24): new entry **Trade options on SolanaInvent.ar.io**, the options page inside the wallet; what the wallet checks before anything is signed.
