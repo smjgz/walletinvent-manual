@@ -1,5 +1,10 @@
 # Changelog
 
+## Version 1.13 · 31 December 2026
+
+- Options page (chapter 24): filling an order shows the worst price you accept.
+- PDF rebuilt from the same source.
+
 ## Version 1.12 · 31 December 2026
 
 - Options page (chapter 24): orders through the order book now work on devnet; mainnet still refuses them.
