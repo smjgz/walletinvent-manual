@@ -1,5 +1,10 @@
 # Changelog
 
+## Version 1.12 · 31 December 2026
+
+- Options page (chapter 24): orders through the order book now work on devnet; mainnet still refuses them.
+- PDF rebuilt from the same source.
+
 ## Version 1.11 · 31 December 2026
 
 - Options page (chapter 24): the order book for buying and selling options; a site fee above 1% is refused, and orders are refused until the wallet knows the book's address.
