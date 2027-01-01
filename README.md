@@ -2,7 +2,7 @@
 
 **The watch-only wallet, the Vault, the Hardware Signer and the Connector, with worked examples, diagrams, checklists and the security model explained**
 
-*WalletInvent.ar.io · 31 December 2026 · Version 1.13*
+*WalletInvent.ar.io · 1 January 2027 · Version 1.14*
 
 ![Cover](images/cover.png)
 

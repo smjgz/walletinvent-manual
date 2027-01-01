@@ -1,5 +1,10 @@
 # Changelog
 
+## Version 1.14 · 1 January 2027
+
+- Options page (chapter 24): Token-2022 tokens, with a warning on the approval; paying for a new token account when someone's usual one is broken.
+- PDF rebuilt from the same source.
+
 ## Version 1.13 · 31 December 2026
 
 - Options page (chapter 24): filling an order shows the worst price you accept.
